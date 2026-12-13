@@ -1,0 +1,18 @@
+{
+  "name": "gfilmx-slate-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A chat about the GfilmX screenplay slate, built with AI Connect. It answers on each visitor's own AI account.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

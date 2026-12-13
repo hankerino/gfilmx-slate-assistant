@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  The GfilmX slate assistant. One script tag from jsDelivr defines <aiconnect-chat>, and the chat reads the
+  slate from the MCP server that server.mjs runs at /api/mcp. The visitor's own AI account answers.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GfilmX Slate Assistant</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Ask about the screenplays and series of Henry Holiday Quinones on the GfilmX slate." />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.23/dist/aiconnect-elements.js" defer></script>
+    <style>
+      :root {
+        --navy: #0d1b2e;
+        --navy-light: #162a45;
+        --steel: #9fb4cc;
+        --paper: #f3f5f8;
+      }
+
+      body {
+        margin: 0;
+        background: var(--navy);
+        color: var(--paper);
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 18px;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+
+      .kicker {
+        margin: 0;
+        color: var(--steel);
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 44px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--steel);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--paper);
+      }
+
+      .chat {
+        padding: 8px;
+        border: 1px solid var(--navy-light);
+        border-radius: 16px;
+        background: var(--navy-light);
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 620px;
+      }
+
+      footer {
+        color: var(--steel);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">GfilmX &middot; Slate Assistant</p>
+      <h1>Ask about the slate</h1>
+      <p>
+        Ask about the features and series of Henry Holiday Quinones: genres, formats and loglines. The answers
+        come from the project list on <a href="https://gfilmx.com">gfilmx.com</a>, and run on your own AI account
+        through AI Wallet.
+      </p>
+      <div class="chat">
+        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="GfilmX slate" credit
+          system="You answer questions about the GfilmX slate of Henry Holiday Quinones. Call search_slate or get_project before you name or describe a project, and use only what the tools return. Give the gfilmx.com page of each project you name. If the slate has no answer, say so. Answer in the visitor's language."
+          suggestions='["Which thrillers are on the slate?", "List the series", "Tell me about NEULAND"]'
+          tool-labels='{"search_slate": "Searching the slate", "get_project": "Opening the project"}'></aiconnect-chat>
+      </div>
+      <footer>
+        Contact: <a href="mailto:hquinones@gfilmx.com">hquinones@gfilmx.com</a> &middot; Built with
+        <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>.
+      </footer>
+    </main>
+  </body>
+</html>
